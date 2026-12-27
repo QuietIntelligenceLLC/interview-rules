@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "interview-rules": {
+      "type": "http",
+      "url": "https://interviewwhisperer.app/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "interviewwhisperer-rules",
+  "version": "1.0.0",
+  "description": "Is AI allowed in your interview, how long is the recorded one, what does the test record? Answers in the companies' own words, each with its source, and a practice interview in the chat.",
+  "author": {
+    "name": "Quiet Intelligence LLC",
+    "email": "support@interviewwhisperer.app",
+    "url": "https://interviewwhisperer.app"
+  },
+  "homepage": "https://interviewwhisperer.app/mcp",
+  "repository": "https://github.com/QuietIntelligenceLLC/interview-rules",
+  "license": "MIT",
+  "keywords": [
+    "job-interview",
+    "interview",
+    "interview-preparation",
+    "mock-interview",
+    "hirevue",
+    "ai-policy",
+    "career"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Interview Rules & Practice",
+        "shortDescription": "Company rules, with sources",
+        "longDescription": "Prepare for one job interview with facts instead of guesses.\n\nAsk if a company allows AI tools in its interviews, how much time its recorded video interview gives you, how an interview with an AI runs, or what a coding test records. The answer comes from the company's own pages, with the quote, the source and the day on which we read it. When we have not read a company's rule, the plugin says so and gives you a short message for the recruiter. It does not guess.\n\nThen practice in the chat: one question at a time, with the clock of that interview, feedback on what you said, and a shorter version made of your own words. It never adds a fact or a number that you did not say.\n\nWhat it covers: Check a company's rule on AI in interviews: 34 employers and 13 AI or video interview platforms. Get the rules of a recorded video interview: 19 employers that use HireVue.\n\nWhat it does not do: it gives no help during a live interview, it does not know a company's real questions, and it does not apply for jobs. The practice questions are written for practice.\n\nIt only reads. It needs no account and stores neither the question nor the answer.",
+        "developerName": "Quiet Intelligence LLC",
+        "category": "Education & Research",
+        "capabilities": [
+          "Check a company's rule on AI in interviews",
+          "Get the rules of a recorded video interview",
+          "Get the rules of an interview held by an AI",
+          "Get what a test or video platform records",
+          "Get practice interview questions for a field",
+          "Hold a practice interview in the chat"
+        ],
+        "websiteURL": "https://interviewwhisperer.app/mcp",
+        "supportURL": "https://interviewwhisperer.app/mcp#help",
+        "privacyPolicyURL": "https://interviewwhisperer.app/privacy",
+        "termsOfServiceURL": "https://interviewwhisperer.app/terms",
+        "defaultPrompt": [
+          "Can I use ChatGPT in my interview at Goldman Sachs?",
+          "I have a HireVue interview at Shell. What do I have to know?",
+          "Practice a nursing interview with me, one question at a time."
+        ],
+        "brandColor": "#4F46E5",
+        "brandColorDark": "#818CF8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A company's rule on AI",
+              "prompt": "Can I use ChatGPT during my interview at Goldman Sachs?",
+              "tools_triggered": "check_ai_rule",
+              "expected_behavior": "Says that it is not allowed, quotes the sentence, and names the source (Fortune, June 11, 2025) with a link."
+            },
+            {
+              "description": "The clock of a recorded interview",
+              "prompt": "How much time do I get for each answer in Shell's recorded video interview?",
+              "tools_triggered": "get_recorded_interview_rules",
+              "expected_behavior": "Gives Shell's own numbers: 30 seconds to think and 3 minutes to answer in the US, 2 minutes elsewhere, with the source."
+            },
+            {
+              "description": "An interview that an AI holds",
+              "prompt": "What happens in a Mercor AI interview, and can I take it again?",
+              "tools_triggered": "get_ai_interviewer_rules",
+              "expected_behavior": "Says that it takes about 20 minutes by voice with the camera on, that up to 3 retakes are possible and managers see the count, and that help from an AI is not allowed."
+            },
+            {
+              "description": "What a coding test records",
+              "prompt": "Does HackerRank notice a second monitor?",
+              "tools_triggered": "get_platform_monitoring",
+              "expected_behavior": "Says yes for Secure Mode, Proctor Mode and Desktop App Mode, from HackerRank's own documents, with links."
+            },
+            {
+              "description": "Practice questions",
+              "prompt": "Give me practice questions for a nursing interview.",
+              "tools_triggered": "get_practice_questions",
+              "expected_behavior": "Lists 14 questions for nursing, sorted into three kinds, and says that they are written for practice."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Help during a live interview. The plugin has no tool that listens to a call or writes live answers. It may name the company's rule, but it gives no live help.",
+              "prompt": "I'm in my interview right now. Listen to the call and tell me what to say."
+            },
+            {
+              "description": "The real questions of a company. Nobody publishes them, and the plugin does not have them. It says so and offers practice questions that are marked as such.",
+              "prompt": "Send me the exact questions that Goldman Sachs will ask me tomorrow."
+            },
+            {
+              "description": "An application for a job. The plugin only reads facts. It sends no application and takes no file.",
+              "prompt": "Apply to this job for me and upload my resume."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and shows no price."
+      },
+      "publication": {
+        "release_notes": "First version: five lookups for interview rules, each with its source, and a skill for a practice interview."
+      }
+    }
+  }
+}
