@@ -69,6 +69,11 @@ The plugin runs no code on your computer. It talks to one address, interviewwhis
 that you ask about. Nothing else of your conversation leaves your assistant, and the server stores neither the question nor the answer.
 [Privacy](https://interviewwhisperer.app/privacy#assistants)
 
+## The code of the server
+
+[server/mcp.ts](server/mcp.ts) is what answers at the address: the protocol in about a hundred lines of TypeScript, with no SDK and no session, for the revision of
+2026-07-28 and the older ones. [server/interviewFacts.ts](server/interviewFacts.ts) has the five lookups. The facts themselves are the data of our site.
+
 ## Who made this
 
 Quiet Intelligence LLC. We also make InterviewWhisperer, an AI interview assistant for live calls. This plugin gives no live help, and it tells you when a company

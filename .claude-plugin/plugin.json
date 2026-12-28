@@ -1,6 +1,6 @@
 {
   "name": "interviewwhisperer-rules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Is AI allowed in your interview, how long is the recorded one, what does the test record? Answers in the companies' own words, each with its source, and a practice interview in the chat.",
   "author": {
     "name": "Quiet Intelligence LLC",

@@ -3,8 +3,22 @@
   "name": "app.interviewwhisperer/interview-rules",
   "title": "Interview Rules & Practice",
   "description": "Job interview rules in the companies' own words: AI use, recorded interviews, what tests record",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://interviewwhisperer.app/mcp",
+  "icons": [
+    {
+      "src": "https://interviewwhisperer.app/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/QuietIntelligenceLLC/interview-rules",
+    "source": "github",
+    "subfolder": "server"
+  },
   "remotes": [
     {
       "type": "streamable-http",
